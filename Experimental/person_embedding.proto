@@ -1,0 +1,28 @@
+syntax = "proto3";
+package employeetracking;
+
+message EmbeddingVector {
+  repeated float values = 1 [packed = true];
+  int32 dimension = 2;
+}
+
+message PersonEmbedding {
+  int32 global_id = 1;
+  string employee_id = 2;
+  EmbeddingVector full_body_osnet = 3;
+  EmbeddingVector face_embedding = 4;
+  EmbeddingVector clip_embedding = 5;
+  float quality_score = 6;
+  string camera_id = 7;
+  int32 frame_idx = 8;
+  float viewpoint_angle = 9;
+  float distance_from_camera = 10;
+  repeated float color_histogram = 11 [packed = true];
+  int32 detection_count = 12;
+  float avg_similarity_score = 13;
+  double timestamp_unix = 14;
+}
+
+message EmployeeDatabase {
+  repeated PersonEmbedding embeddings = 1;
+}
